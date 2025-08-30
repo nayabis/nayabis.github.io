@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biswajit Nayak - Senior Software Engineer Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #f8fafc;
+            padding: 20px;
+        }
+        
+        .resume-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.05"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.05"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .name {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .contact-item i {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 2.5rem;
+        }
+        
+        .section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #64748b;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #475569;
+        }
+        
+        /* Professional Summary */
+        .summary-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #475569;
+            text-align: justify;
+            padding: 1.25rem;
+            background: #f8fafc;
+            border-radius: 6px;
+            border-left: 3px solid #64748b;
+        }
+        
+        /* Work Experience */
+        .experience-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .experience-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border-left: 3px solid #475569;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #475569, #64748b);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .experience-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .experience-card:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(71, 85, 105, 0.1);
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+        
+        .experience-title h3 {
+            color: #1e293b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .company {
+            color: #475569;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .experience-period {
+            text-align: right;
+            min-width: 120px;
+        }
+        
+        .period {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        
+        .location {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .experience-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .experience-content li {
+            color: #475569;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .experience-content li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #64748b;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .skill-category {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #64748b;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(100, 116, 139, 0.1);
+        }
+        
+        .skill-category h4 {
+            color: #475569;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .skill-category ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .skill-category li {
+            color: #475569;
+            margin-bottom: 0.5rem;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+        
+        .skill-category li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #64748b;
+            font-weight: bold;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        .project {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #64748b;
+            transition: all 0.3s ease;
+        }
+        
+        .project:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(100, 116, 139, 0.1);
+        }
+        
+        .project-title {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .project-tech {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            font-style: italic;
+        }
+        
+        .project-description {
+            color: #475569;
+            line-height: 1.6;
+        }
+        
+        /* Achievements Section */
+        .achievements-list {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid #475569;
+        }
+        
+        .achievements-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .achievements-list li {
+            color: #475569;
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .achievements-list li::before {
+            content: '★';
+            position: absolute;
+            left: 0;
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header {
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 1.5rem;
+            }
+            
+            .name {
+                font-size: 2.5rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .main-content {
+                padding: 1.5rem;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .experience-period {
+                text-align: left;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="header-content">
+                <div class="name">Biswajit Nayak</div>
+                <div class="title">Senior Software Engineer</div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i>📧</i>
+                        <span>iambiswajit3033@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📱</i>
+                        <span>+91 9738913878</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>📍</i>
+                        <span>Chennai, India</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>🔗</i>
+                        <span>linkedin.com/in/biswajit2479</span>
+                    </div>
+                    <div class="contact-item">
+                        <i>💻</i>
+                        <span>github.com/nayabis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Professional Summary -->
+            <div class="section">
+                <h2 class="section-title">Professional Summary</h2>
+                <div class="summary-text">
+                    Passionate Senior Software Engineer with 8 years of experience in software development, specializing in Ruby on Rails. 
+                    Expert in scalable architecture, team leadership, and delivering high-impact solutions. Proven track record of 
+                    mentoring junior developers and implementing best practices for code quality and deployment processes. 
+                    Demonstrated success in leading teams, managing complex projects, and driving technical excellence across multiple domains.
+                </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div class="section">
+                <h2 class="section-title">Work Experience</h2>
+                <div class="experience-grid">
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Senior Software Engineer</h3>
+                                <div class="company">Money Forward India</div>
+                            </div>
+                            <div class="experience-period">
+                                <div class="period">06/2025 to Current</div>
+                                <div class="location">📍 Chennai, India</div>
+                            </div>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Worked on complex features and implemented advanced functionality using Ruby on Rails</li>
+                                <li>Integrated Circle CI for enhanced failure detection and automated testing pipelines</li>
+                                <li>Prepared and executed Rails version upgrade strategies for upcoming releases</li>
+                                <li>Worked on complex bug fixes and technical debt reduction to improve system stability</li>
+                                <li>Collaborated with cross-functional teams to design and implement innovative software solutions</li>
+                                <li>Established code review processes and coding standards for better code quality</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Technical Lead</h3>
+                                <div class="company">Infinite Computer Solutions</div>
+                            </div>
+                            <div class="experience-period">
+                                <div class="period">01/2025 to 06/2025</div>
+                                <div class="location">🌐 Remote</div>
+                            </div>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Led a team of 4 developers for the Coinstar project, ensuring successful delivery</li>
+                                <li>Made system architecture and design decisions for the application</li>
+                                <li>Led technical debt reduction initiatives to improve code quality and maintainability</li>
+                                <li>Managed Rails version upgrades and migration strategies</li>
+                                <li>Coordinated cross-functional teams (QA, DevOps, Support) for seamless delivery</li>
+                                <li>Established best practices for code quality, testing, and deployment processes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Software Engineer</h3>
+                                <div class="company">Weinvest</div>
+                            </div>
+                            <div class="experience-period">
+                                <div class="period">07/2020 to 01/2025</div>
+                                <div class="location">🌐 Remote</div>
+                            </div>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Developed core backoffice engine involving transaction processing, settlement, billing, order management, portfolio management, and reconciliation</li>
+                                <li>Built billing application with Lithic and Plaid API integrations for secure financial transactions</li>
+                                <li>Implemented ETL processes using Pentaho, significantly improving data processing efficiency</li>
+                                <li>Increased test coverage and implemented comprehensive testing strategies with RSpec</li>
+                                <li>Built complex functionalities in Ruby on Rails for high-performance financial applications</li>
+                                <li>Led code reviews and mentored junior developers, improving code quality and team productivity</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Software Engineer</h3>
+                                <div class="company">Jifflenow</div>
+                            </div>
+                            <div class="experience-period">
+                                <div class="period">04/2019 to 03/2020</div>
+                                <div class="location">📍 Bengaluru, India</div>
+                            </div>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Developed and maintained scheduling algorithms that improved booking efficiency by 30%</li>
+                                <li>Implemented automated deployment processes using Docker and CI/CD tools, reducing deployment time by 50%</li>
+                                <li>Optimized database queries and resolved production issues, achieving 95% on-time delivery</li>
+                                <li>Collaborated with QA and operations teams to ensure smooth software releases and hot-fixes</li>
+                                <li>Created monitoring dashboards that reduced incident response time by 40%</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-header">
+                            <div class="experience-title">
+                                <h3>Customer Success Engineer</h3>
+                                <div class="company">Jifflenow</div>
+                            </div>
+                            <div class="experience-period">
+                                <div class="period">02/2017 to 03/2019</div>
+                                <div class="location">📍 Bengaluru, India</div>
+                            </div>
+                        </div>
+                        <div class="experience-content">
+                            <ul>
+                                <li>Provided technical support to 200+ enterprise clients, maintaining 98% customer satisfaction rate</li>
+                                <li>Resolved complex technical issues within SLA requirements, reducing average resolution time by 35%</li>
+                                <li>Created and implemented change requests that improved system functionality and user experience</li>
+                                <li>Developed technical documentation and training materials for internal teams and clients</li>
+                                <li>Collaborated with development team to identify and prioritize product improvements based on customer feedback</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Skills -->
+            <div class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Programming Languages</h4>
+                        <ul>
+                            <li>Ruby</li>
+                            <li>JavaScript</li>
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Frameworks & Libraries</h4>
+                        <ul>
+                            <li>Ruby on Rails 8.0</li>
+                            <li>Bootstrap 5</li>
+                            <li>RSpec</li>
+                            <li>Capybara</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Databases & Caching</h4>
+                        <ul>
+                            <li>PostgreSQL</li>
+                            <li>MySQL</li>
+                            <li>Redis</li>
+                            <li>ETL (Pentaho)</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>DevOps & Tools</h4>
+                        <ul>
+                            <li>Docker</li>
+                            <li>Git</li>
+                            <li>CI/CD</li>
+                            <li>Circle CI</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>APIs & Integrations</h4>
+                        <ul>
+                            <li>Lithic API</li>
+                            <li>Plaid API</li>
+                            <li>RESTful APIs</li>
+                            <li>WebSocket</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Cloud & Testing</h4>
+                        <ul>
+                            <li>AWS</li>
+                            <li>TDD</li>
+                            <li>Performance Optimization</li>
+                            <li>Security (Brakeman)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Projects -->
+            <div class="section">
+                <h2 class="section-title">Key Projects</h2>
+                <div class="projects-grid">
+                    <div class="project">
+                        <div class="project-title">Smart Algo - AI-Powered Trading Strategy Platform</div>
+                        <div class="project-tech">Ruby on Rails 8.0, PostgreSQL, Bootstrap 5, Docker</div>
+                        <div class="project-description">
+                            5-step strategy creation wizard, real-time market monitoring, AI pattern recognition, comprehensive risk management, subscription-based marketplace
+                        </div>
+                    </div>
+                    <div class="project">
+                        <div class="project-title">Weinvest - Wealth Management Platform as a Service</div>
+                        <div class="project-tech">Ruby on Rails, PostgreSQL, Lithic API, Plaid API</div>
+                        <div class="project-description">
+                            Core backoffice engine for trade execution, transaction management, data processing, billing application with secure financial transactions
+                        </div>
+                    </div>
+                    <div class="project">
+                        <div class="project-title">Coinstar - Coin Deposit Machine System</div>
+                        <div class="project-tech">Ruby on Rails, MySQL, Hardware Integration, Banking APIs</div>
+                        <div class="project-description">
+                            Physical coin processing with bank integration (Lithic and Plaid APIs), voucher generation for cryptocurrency investments and wallet transfers
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Achievements -->
+            <div class="section">
+                <h2 class="section-title">Key Achievements</h2>
+                <div class="achievements-list">
+                    <ul>
+                        <li>Led teams of 4-5 developers for successful project delivery</li>
+                        <li>Implemented CI/CD pipelines reducing deployment time significantly</li>
+                        <li>Achieved 95% on-time delivery rate across multiple projects</li>
+                        <li>Mentored junior developers improving team productivity</li>
+                        <li>Reduced technical debt and improved code quality through systematic processes</li>
+                        <li>Increased test coverage and implemented comprehensive testing strategies</li>
+                        <li>Successfully managed Rails version upgrades and migration strategies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
